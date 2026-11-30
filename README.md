@@ -111,6 +111,10 @@ The following open-source themes are bundled with this package:
 
 <img src="https://raw.github.com/eladnava/mailgen/master/screenshots/cerberus/welcome.png" height="200" /> <img src="https://raw.github.com/eladnava/mailgen/master/screenshots/cerberus/reset.png" height="200" /> <img src="https://raw.github.com/eladnava/mailgen/master/screenshots/cerberus/receipt.png" height="200" />
 
+* `slate` by [Chirag Chaudhary](https://github.com/chaudhary64)
+
+<img src="https://raw.github.com/eladnava/mailgen/master/screenshots/slate/welcome.png" height="200" /> <img src="https://raw.github.com/eladnava/mailgen/master/screenshots/slate/reset.png" height="200" /> <img src="https://raw.github.com/eladnava/mailgen/master/screenshots/slate/receipt.png" height="200" />
+
 We thank the contributing authors for creating these themes.
 
 ## Custom Themes
