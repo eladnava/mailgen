@@ -1,0 +1,349 @@
+<%
+// Set a fallback button color and convert deprecated red/green/blue values to hex
+if (locals.action) {
+    locals.action.forEach(function (actionItem) {
+        actionItem.button.forEach(function (button) {
+            if (!button.color) {
+                button.color = '#111827';
+            }
+
+            if (button.color === 'red') {
+                button.color = '#DC4D2F';
+            }
+            else if (button.color === 'green') {
+                button.color = '#22BC66';
+            }
+            else if (button.color === 'blue') {
+                button.color = '#3869D4';
+            }
+        });
+    });
+}
+%>
+<!DOCTYPE html>
+<html lang="en" dir="<%- textDirection %>">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<title><%- product.name %></title>
+<!--
+    SLATE | A CLEAN, RESPONSIVE TRANSACTIONAL EMAIL THEME FOR MAILGEN
+    ===============================================================
+
+    Table-based layout with inlined CSS (Mailgen runs `juice`), tested for
+    Gmail, Apple Mail, Outlook (incl. 2007-2019), Yahoo and mobile clients.
+    Fluid up to 600px, then stacks down to a single column on small screens.
+-->
+<style type="text/css">
+    /* Client-specific resets */
+    #outlook a { padding: 0; }
+    body { margin: 0 !important; padding: 0 !important; width: 100% !important; }
+    table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; }
+    img { -ms-interpolation-mode: bicubic; border: 0; height: auto; line-height: 100%; outline: none; text-decoration: none; }
+    a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
+    .yshortcuts a { border-bottom: none !important; }
+
+    /* Layout */
+    body {
+        background-color: #f4f5f7;
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+
+    /* Typography */
+    h1, h2, h3, p, li, td {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    p { margin: 0 0 16px 0; }
+    p:last-child { margin-bottom: 0; }
+
+    .email-logo { max-height: 50px; }
+
+    /* Dictionary */
+    .dictionary {
+        width: 100%;
+        overflow: hidden;
+        margin: 0 auto;
+        padding: 0;
+    }
+    .dictionary dt {
+        clear: both;
+        color: #111827;
+        font-weight: 600;
+        margin-right: 4px;
+    }
+    .dictionary dd {
+        margin: 0 0 10px 0;
+    }
+
+    /* Table */
+    .data-wrapper {
+        width: 100%;
+        margin: 0;
+        padding: 8px 0 24px 0;
+    }
+    .data-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+    }
+    .data-table th {
+        text-align: left;
+        padding: 0 10px 10px 10px;
+        border-bottom: 1px solid #e5e7eb;
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #6b7280;
+        font-weight: 600;
+    }
+    .data-table th p { margin: 0; }
+    .data-table td {
+        text-align: left;
+        padding: 12px 10px;
+        font-size: 15px;
+        line-height: 22px;
+        color: #111827;
+        border-bottom: 1px solid #f1f2f4;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Action buttons */
+    .button-link {
+        display: inline-block;
+        text-decoration: none;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1;
+        color: #ffffff;
+        border-radius: 6px;
+        padding: 14px 24px;
+    }
+
+    /* Progressive enhancement: hover (clients that support it) */
+    .button-link:hover { opacity: 0.92; }
+
+    /* Mobile */
+    @media only screen and (max-width: 620px) {
+        .wrapper { width: 100% !important; }
+        .card { border-radius: 0 !important; }
+        .px { padding-left: 24px !important; padding-right: 24px !important; }
+        .stack { display: block !important; width: 100% !important; }
+        .button-link { display: block !important; width: 100% !important; box-sizing: border-box; }
+        .data-table td, .data-table th { padding-left: 4px; padding-right: 4px; }
+    }
+</style>
+</head>
+<body dir="<%- textDirection %>" style="margin: 0; padding: 0; background-color: #f4f5f7;">
+
+<!-- Outer background -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#f4f5f7" style="background-color: #f4f5f7;">
+    <tr>
+        <td align="center" style="padding: 32px 12px;">
+
+            <!-- Card -->
+            <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 600px; max-width: 600px;">
+                <tr>
+                    <td class="card" style="background-color: #ffffff; border-radius: 10px; overflow: hidden;">
+
+                        <!-- Top accent bar -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td height="4" style="height: 4px; line-height: 4px; font-size: 0; background-color: #111827;">&nbsp;</td>
+                            </tr>
+                        </table>
+
+                        <!-- Header / branding -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td class="px" align="left" style="padding: 28px 40px 0 40px;">
+                                    <a href="<%- product.link %>" target="_blank" style="font-size: 17px; font-weight: 700; letter-spacing: -0.01em; color: #111827; text-decoration: none;">
+                                        <% if (locals.product.logo) { %>
+                                            <% if (locals.product.logoHeight) { %>
+                                                <img src="<%- product.logo %>" style="height: <%- product.logoHeight %>;" alt="<%- product.name %>" />
+                                            <% } else { %>
+                                                <img src="<%- product.logo %>" class="email-logo" alt="<%- product.name %>" />
+                                            <% } %>
+                                        <% } else { %>
+                                            <%- product.name %>
+                                        <% } %>
+                                    </a>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- Body -->
+                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                            <tr>
+                                <td class="px" align="left" style="padding: 32px 40px 8px 40px;">
+
+                                    <!-- Title -->
+                                    <% if (locals.title) { %>
+                                        <h1 style="margin: 0 0 20px 0; font-size: 22px; line-height: 30px; font-weight: 700; letter-spacing: -0.01em; color: #111827;"><%- title %></h1>
+                                    <% } %>
+
+                                    <!-- Intro -->
+                                    <% if (locals.intro) { %>
+                                        <div style="font-size: 15px; line-height: 24px; color: #4b5563;">
+                                            <% intro.forEach(function (introItem) { -%>
+                                                <p><%- introItem %></p>
+                                            <% }) -%>
+                                        </div>
+                                    <% } %>
+
+                                    <!-- Dictionary -->
+                                    <% if (locals.dictionary) { %>
+                                        <dl class="dictionary" style="font-size: 14px; line-height: 22px; color: #4b5563; margin: 20px 0 0 0;">
+                                            <% for (item in dictionary) { -%>
+                                                <dt style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280; margin-bottom: 2px;"><%- item.charAt(0).toUpperCase() + item.slice(1) %></dt>
+                                                <dd><%- dictionary[item] %></dd>
+                                            <% } -%>
+                                        </dl>
+                                    <% } %>
+
+                                </td>
+                            </tr>
+
+                            <!-- Table -->
+                            <% if (locals.table && table.length) { %>
+                                <tr>
+                                    <td class="px" align="left" style="padding: 0 40px;">
+                                        <div class="data-wrapper">
+                                            <% table.forEach(function (tableItem) { -%>
+                                                <table role="presentation" class="data-table" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                                    <tr>
+                                                        <% for (var column in tableItem.data[0]) { %>
+                                                            <th
+                                                                <% if (tableItem.columns && tableItem.columns.customWidth && tableItem.columns.customWidth[column]) { %>
+                                                                    width="<%= tableItem.columns.customWidth[column] %>"
+                                                                <% } %>
+                                                                <% if (tableItem.columns && tableItem.columns.customAlignment && tableItem.columns.customAlignment[column]) { %>
+                                                                    style="text-align:<%= tableItem.columns.customAlignment[column] %>"
+                                                                <% } %>
+                                                            ><p><%- column.charAt(0).toUpperCase() + column.slice(1) %></p></th>
+                                                        <% } %>
+                                                    </tr>
+                                                    <% for (var i in tableItem.data) { %>
+                                                        <tr>
+                                                            <% for (var column in tableItem.data[i]) { %>
+                                                                <td
+                                                                    <% if (tableItem.columns && tableItem.columns.customAlignment && tableItem.columns.customAlignment[column]) { %>
+                                                                        style="text-align:<%= tableItem.columns.customAlignment[column] %>"
+                                                                    <% } %>
+                                                                ><%- tableItem.data[i][column] %></td>
+                                                            <% } %>
+                                                        </tr>
+                                                    <% } %>
+                                                </table>
+                                            <% }) -%>
+                                        </div>
+                                    </td>
+                                </tr>
+                            <% } %>
+
+                            <!-- Actions -->
+                            <% if (locals.action) { %>
+                                <% action.forEach(function (actionItem) { -%>
+                                    <tr>
+                                        <td class="px" align="left" style="padding: 8px 40px 0 40px;">
+                                            <% if (actionItem.instructions) { %>
+                                                <p style="margin: 8px 0 18px 0; font-size: 15px; line-height: 24px; color: #4b5563;"><%- actionItem.instructions %></p>
+                                            <% } %>
+                                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                                                <tr>
+                                                    <% actionItem.button.forEach(function (actionButton) { -%>
+                                                        <td class="stack" align="left" style="padding: 0 8px 8px 0;">
+                                                            <a href="<%- actionButton.link %>" target="_blank" class="button-link" style="background-color: <%- actionButton.color %>; border: 1px solid <%- actionButton.color %>; color: #ffffff;"><%- actionButton.text %></a>
+                                                        </td>
+                                                    <% }) -%>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                <% }) -%>
+                            <% } %>
+
+                            <!-- Outro + signature -->
+                            <tr>
+                                <td class="px" align="left" style="padding: 24px 40px 36px 40px;">
+                                    <% if (locals.outro) { %>
+                                        <div style="font-size: 15px; line-height: 24px; color: #4b5563;">
+                                            <% outro.forEach(function (outroItem) { -%>
+                                                <p><%- outroItem %></p>
+                                            <% }) -%>
+                                        </div>
+                                    <% } %>
+
+                                    <% if (signature) { %>
+                                        <p style="margin: 24px 0 0 0; font-size: 15px; line-height: 24px; color: #111827;">
+                                            <%- signature %>,<br />
+                                            <span style="font-weight: 600;"><%- product.name %></span>
+                                        </p>
+                                    <% } %>
+                                </td>
+                            </tr>
+
+                            <!-- Fallback links -->
+                            <% if (locals.action && locals.action.length !== 0 && locals.action[0].button[0].fallback) { %>
+                                <tr>
+                                    <td class="px" align="left" style="padding: 0 40px 32px 40px;">
+                                        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top: 1px solid #f1f2f4;">
+                                            <tr>
+                                                <td align="left" style="padding: 16px 0 0 0; font-size: 12px; line-height: 19px; color: #9ca3af;">
+                                                    <% action.forEach(function (actionItem) { -%>
+                                                        <% actionItem.button.forEach(function (actionButton) { -%>
+                                                            <% if (actionButton.fallback != null) { %>
+                                                                <p style="margin: 0 0 10px 0;">
+                                                                    <%- actionButton.fallback.text %><br />
+                                                                    <a href="<%- actionButton.link %>" target="_blank" style="color: #6b7280; text-decoration: underline; word-break: break-all;"><%- actionButton.link %></a>
+                                                                </p>
+                                                            <% } %>
+                                                        <% }) -%>
+                                                    <% }) -%>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+                            <% } %>
+
+                        </table>
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Footer -->
+            <table role="presentation" class="wrapper" width="600" cellpadding="0" cellspacing="0" border="0" style="width: 600px; max-width: 600px;">
+                <tr>
+                    <td class="px" align="center" style="padding: 24px 40px 8px 40px; font-size: 12px; line-height: 19px; color: #9ca3af;">
+                        <%- product.copyright %>
+                    </td>
+                </tr>
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+<!-- Support for Gmail Go-To Actions -->
+<% if (locals.goToAction) { %>
+    <script type="application/ld+json">
+    {
+        "@context": "http://schema.org",
+        "@type": "EmailMessage",
+        "potentialAction": {
+            "@type": "ViewAction",
+            "url": "<%- goToAction.link %>",
+            "target": "<%- goToAction.link %>",
+            "name": "<%- goToAction.text %>"
+        },
+        "description": "<%- goToAction.description %>"
+    }
+    </script>
+<% } %>
+
+</body>
+</html>
